@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - สรุปผลคุณภาพน้ำชุมชน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out forwards;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card, .table-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card:nth-child(1) { animation-delay: 0.2s; }
+        .chart-card:nth-child(2) { animation-delay: 0.4s; }
+        .table-card { animation-delay: 0.6s; margin-bottom: 2rem; }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-dark);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-light);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-nav {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <h2>กำลังดึงข้อมูล...</h2>
+        <p>เชื่อมต่อกับฐานข้อมูล Google Sheets</p>
+    </div>
+
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="dashboard-container">
+        <div class="header-nav">
+            <div>
+                <h1 style="font-size: 2rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    📊 Dashboard สรุปผล (ใบงานที่ 2)
+                </h1>
+                <p style="color: var(--text-muted);">สถิติสถานการณ์คุณภาพน้ำและการประเมินจากชุมชน</p>
+            </div>
+            <a href="index.html" class="btn-outline" style="text-decoration: none;">กลับไปหน้าแบบฟอร์ม</a>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="card-title">สัดส่วนพื้นที่ที่มี/ไม่มีการตรวจคุณภาพน้ำ</h3>
+                <div class="chart-wrapper">
+                    <canvas id="regularCheckChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3 class="card-title">กิจกรรมที่ชุมชนต้องการให้เกิดขึ้น</h3>
+                <div class="chart-wrapper">
+                    <canvas id="activitiesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3 class="card-title">🚨 ตารางสรุปพื้นที่เสี่ยงและหน่วยงานรับผิดชอบ</h3>
+            <div style="overflow-x: auto;">
+                <table id="riskTable">
+                    <thead>
+                        <tr>
+                            <th>พื้นที่</th>
+                            <th>ประเภทประปา</th>
+                            <th>หน่วยงานรับผิดชอบ</th>
+                            <th>ปัญหาที่พบ</th>
+                            <th>การตรวจสม่ำเสมอ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ข้อมูลจะถูกเติมด้วย JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
