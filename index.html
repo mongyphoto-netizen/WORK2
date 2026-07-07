@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมิน KPI ด้านการตรวจสอบคุณภาพน้ำ</title>
+    <meta name="description" content="ระบบเก็บข้อมูลและประเมิน KPI ด้านการตรวจสอบคุณภาพน้ำต้นทุนและน้ำประปา สำหรับงานชุมชน">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="header-icon">💧</div>
+            <h1>แบบประเมินคุณภาพน้ำชุมชน</h1>
+            <p>เก็บข้อมูล KPI การตรวจสอบคุณภาพน้ำต้นทุนและน้ำประปา (ใบงานที่ 2)</p>
+        </header>
+
+        <form id="evaluationForm" class="glass-form">
+            <div class="form-section">
+                <h2>ข้อมูลพื้นฐาน</h2>
+                
+                <div class="input-group">
+                    <label for="group_type">ประเภทกลุ่มระบบประปา <span class="required">*</span></label>
+                    <select id="group_type" name="group_type" class="glass-select" required>
+                        <option value="" disabled selected>-- เลือกประเภทกลุ่ม --</option>
+                        <option value="1">กลุ่มที่ 1 ประปาส่วนภูมิภาค</option>
+                        <option value="2">กลุ่มที่ 2 ประปาส่วนท้องถิ่น</option>
+                        <option value="3">กลุ่มที่ 3 ประปาชุมชนผิวดิน</option>
+                        <option value="4">กลุ่มที่ 4 ประปาชุมชนบาดาล</option>
+                        <option value="5">กลุ่มที่ 5 ประปาภูเขา / พื้นที่ไม่มีระบบประปา / พื้นที่หาน้ำยาก</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="area">พื้นที่ <span class="required">*</span></label>
+                    <input type="text" id="area" name="area" placeholder="ระบุพื้นที่ (เช่น บ้านหนองบัว หมู่ 3, ตำบลท่าทราย)" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="agency">หน่วยงานที่รับผิดชอบ/สนับสนุน <span class="required">*</span></label>
+                    <input type="text" id="agency" name="agency" placeholder="ระบุหน่วยงาน (เช่น อบต., เทศบาล, กปภ., คณะกรรมการหมู่บ้าน)" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>การตรวจสอบคุณภาพน้ำ</h2>
+                
+                <div class="input-group">
+                    <label>มีการตรวจคุณภาพน้ำอย่างสม่ำเสมอหรือไม่? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="regular_check" value="yes" required>
+                            <span class="radio-custom"></span>
+                            มีการตรวจสม่ำเสมอ
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="regular_check" value="irregular" required>
+                            <span class="radio-custom"></span>
+                            มีการตรวจแต่ไม่สม่ำเสมอ
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="regular_check" value="no" required>
+                            <span class="radio-custom"></span>
+                            ไม่มีการตรวจเลย
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>KPI ที่ประเมิน (เลือกได้มากกว่า 1 ข้อ) <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="kpi" value="raw_water">
+                            <span class="checkbox-custom"></span>
+                            ตรวจสอบคุณภาพน้ำต้นทุน (เช่น น้ำผิวดิน น้ำบาดาล)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="kpi" value="tap_water">
+                            <span class="checkbox-custom"></span>
+                            ตรวจสอบคุณภาพน้ำประปาให้ได้มาตรฐาน
+                        </label>
+                    </div>
+                    <div class="error-message" id="kpi-error">กรุณาเลือกอย่างน้อย 1 KPI</div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>สถานการณ์และปัญหา</h2>
+                
+                <div class="input-group">
+                    <label for="current_situation">สถานการณ์ปัจจุบัน</label>
+                    <textarea id="current_situation" name="current_situation" rows="3" placeholder="อธิบายสถานการณ์คุณภาพน้ำในปัจจุบัน"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="problems">ปัญหาที่พบ <span class="required">*</span></label>
+                    <textarea id="problems" name="problems" rows="3" placeholder="ระบุปัญหาคุณภาพน้ำที่พบ" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="causes">สาเหตุหลัก</label>
+                    <textarea id="causes" name="causes" rows="3" placeholder="อะไรคือสาเหตุของปัญหาดังกล่าว"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>อุปสรรคและข้อเสนอแนะ</h2>
+                
+                <div class="input-group">
+                    <label>อุปสรรคสำคัญ (เลือกได้มากกว่า 1 ข้อ)</label>
+                    <div class="checkbox-group grid-2">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="obstacles" value="equipment">
+                            <span class="checkbox-custom"></span>
+                            ขาดแคลนเครื่องมือ
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="obstacles" value="budget">
+                            <span class="checkbox-custom"></span>
+                            ขาดแคลนงบประมาณ
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="obstacles" value="personnel">
+                            <span class="checkbox-custom"></span>
+                            ขาดแคลนบุคลากร
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="obstacles" value="knowledge">
+                            <span class="checkbox-custom"></span>
+                            ขาดความรู้ความเข้าใจ
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>กิจกรรมที่ควรเกิดขึ้น</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="activities" value="test_kit">
+                            <span class="checkbox-custom"></span>
+                            จัดหาชุดตรวจน้ำเบื้องต้น
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="activities" value="training">
+                            <span class="checkbox-custom"></span>
+                            อบรมให้ความรู้ผู้ดูแลระบบประปา
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="activities" value="reporting">
+                            <span class="checkbox-custom"></span>
+                            จัดทำระบบรายงานผลคุณภาพน้ำ
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="activities" value="other">
+                            <span class="checkbox-custom"></span>
+                            อื่นๆ
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">บันทึกข้อมูล</span>
+                    <div class="loader"></div>
+                </button>
+            </div>
+        </form>
+
+        <div id="success-message" class="success-message hidden">
+            <div class="success-icon">✨</div>
+            <h2>บันทึกข้อมูลสำเร็จ!</h2>
+            <p>ระบบได้ทำการจัดเก็บข้อมูลการประเมินเรียบร้อยแล้ว</p>
+            <button id="btn-new-form" class="btn-outline">ส่งแบบประเมินอีกครั้ง</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
