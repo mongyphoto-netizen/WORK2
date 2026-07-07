@@ -1,3 +1,6 @@
+// เปลี่ยน URL ด้านล่างนี้เป็น Web app URL ที่คุณได้จาก Google Apps Script
+const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_URL_HERE";
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('evaluationForm');
     const successMessage = document.getElementById('success-message');
@@ -50,6 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_SCRIPT_URL_HERE") {
+            alert("กรุณาใส่ Google Script URL ในไฟล์ script.js ก่อนทดสอบส่งข้อมูลครับ");
+            return;
+        }
+
         // Show loading state
         btnSubmit.classList.add('loading');
         
@@ -62,11 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
         data.obstacles = Array.from(formData.getAll('obstacles'));
         data.activities = Array.from(formData.getAll('activities'));
         
-        // Send data to backend API
-        fetch('http://localhost:3000/api/assessments', {
+        // Send data to Google Sheets
+        fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
+            // Use text/plain to avoid CORS preflight issues with Google Apps Script
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': 'text/plain;charset=utf-8',
             },
             body: JSON.stringify(data)
         })
